@@ -120,12 +120,12 @@ flowchart LR
 - **Permissions tested for real.** I ran 45 access tests across owner, view-only member, stranger, signed-out, free and pro accounts. A view-only member cannot write, even when calling the API directly (HTTP 403).
 - **AI on the server only.** The browser shrinks the photo and uploads it to a private bucket. The Edge Function checks the user, the role and the monthly quota, then calls Claude with a strict JSON schema. It validates every field (category from a closed list, a real date not in the future, 1–600 months), records the scan and deletes the temporary file on every path. The invoice text is treated as data, never as instructions.
 - **No secrets in the bundle.** Only the Supabase publishable key reaches the browser. The Claude key lives in Supabase secrets, and the scan RPCs are callable by the service role only.
-- **Performance work.** HomePage loads eagerly, and the 23 signed-in pages are split into a single lazy chunk. Layout shift went from 0.527 to 0. The hero image is preloaded.
+- **Performance work.** HomePage loads eagerly, and the 23 signed-in pages are split into a single lazy chunk. Layout shift went from 0.527 to 0.079. The hero image is preloaded.
 
 | Quality check (production, mobile) | Result |
 |---|---|
 | Lighthouse accessibility · best practices · SEO | **100 · 100 · 100** |
-| Lighthouse performance | 80 (target 90, in progress) |
+| Lighthouse performance | 85 (target 90, in progress) |
 | axe-core | 0 violations on 11 states |
 | Layouts | Tested at 375 px and 1440 px |
 | `oxlint` · `npm audit` | 0 warnings · 0 vulnerabilities |
